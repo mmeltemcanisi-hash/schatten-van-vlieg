@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schatten van Vlieg</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700&family=Crafty+Girls&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="voortgang">
+      <span class="bolletje"></span>
+      <span class="bolletje"></span>
+      <span class="bolletje"></span>
+      <span class="bolletje"></span>
+      <span class="bolletje"></span>
+    </div>
+
+    <section class="scherm actief" id="start">
+      <h1>Schatten van Vlieg</h1>
+      <p class="verhaal">
+        Beste nieuwe wetenschapper, Als je dit leest, ben je nieuwsgierig. Dat
+        is goed, want dat was ik ook! Lang geleden verstopte ik een schatkist in
+        de Plantentuin. Daarin ligt mijn ontdekkingsboek, maar het is nog zonder
+        kleur. Ik hoop dat jij het kunt afmaken. De kist gaat alleen open voor
+        een echt team. Neem je familie mee. Kijk goed, zoek slim en ruik
+        aandachtig. Na elke opdracht krijg je een stukje van de code. Veel
+        succes, en let op de vlieg: hij weet meer dan hij zegt. Jan Bladwijs
+        Eerste wetenschapper van de Plantentuin
+      </p>
+      <button id="knop-start">Start de zoektocht</button>
+    </section>
+
+    <section class="scherm" id="onderweg1">
+      <h2>Op weg naar stop 1</h2>
+      <p>Volg de kaart naar de X!</p>
+      <p>Locatie gevonden?</p>
+      <button id="knop-onderweg1">Ik ben er</button>
+    </section>
+
+    <section class="scherm" id="stop1">
+      <h2>Stop 1</h2>
+      <p>Welk nummer staat op het plaatje?</p>
+      <input type="number" id="antwoord1" />
+      <button id="knop-controleer1">Controleer</button>
+    </section>
+
+    <section class="scherm" id="gelukt1">
+      <h2>Gelukt! Goed zo!</h2>
+      <p>Het volgende nummer is:</p>
+      <p class="nummer" id="nummer1"></p>
+      <p>Onthoud het cijfer goed!</p>
+      <button id="knop-gelukt1">Verder</button>
+    </section>
+
+    <section class="scherm" id="fout1">
+      <h2>Oeps, bijna!</h2>
+      <p>Probeer het nog eens!</p>
+      <button id="knop-fout1">Opnieuw</button>
+    </section>
+
+    <section class="scherm" id="onderweg2">
+      <h2>Op weg naar stop 2</h2>
+      <p>Volg de kaart naar de X!</p>
+      <p>Locatie gevonden?</p>
+      <button id="knop-onderweg2">Ik ben er</button>
+    </section>
+
+    <section class="scherm" id="stop2">
+      <h2>Stop 2</h2>
+      <p>
+        Ik ben groen en groei aan een plant. Wrijf je mijn blaadjes tussen je
+        hand, dan ruik je een frisse citroengeur. Wie ben ik, met mijn heerlijke
+        kleur?
+      </p>
+      <p>Wat ben ik? Hou je gsm tegen het plaatje of scan de QR-code.</p>
+    </section>
+
+    <section class="scherm" id="gelukt2">
+      <h2>Gelukt! Goed zo!</h2>
+      <p>Het volgende nummer is:</p>
+      <p class="nummer" id="nummer2"></p>
+      <p>Onthoud het cijfer goed!</p>
+      <button id="knop-gelukt2">Verder</button>
+    </section>
+
+    <section class="scherm" id="fout2">
+      <h2>Oeps, bijna!</h2>
+      <p>Probeer het nog eens!</p>
+      <button id="knop-fout2">Opnieuw</button>
+    </section>
+
+    <section class="scherm" id="onderweg3">
+      <h2>Op weg naar stop 3</h2>
+      <p>Volg de kaart naar de X!</p>
+      <p>Locatie gevonden?</p>
+      <button id="knop-onderweg3">Ik ben er</button>
+    </section>
+
+    <section class="scherm" id="stop3">
+      <h2>Stop 3</h2>
+      <p>
+        Raak samen de twee handjes aan en tel hoe vaak de kikker kwaakt. Vul het
+        aantal in.
+      </p>
+      <input type="number" id="antwoord3" />
+      <button id="knop-controleer3">Controleer</button>
+    </section>
+
+    <section class="scherm" id="gelukt3">
+      <h2>Gelukt! Goed zo!</h2>
+      <p>Het laatste nummer is:</p>
+      <p class="nummer" id="nummer3"></p>
+      <p>Onthoud het cijfer goed!</p>
+      <button id="knop-gelukt3">Verder</button>
+    </section>
+
+    <section class="scherm" id="fout3">
+      <h2>Oeps, bijna!</h2>
+      <p>Probeer het nog eens!</p>
+      <button id="knop-fout3">Opnieuw</button>
+    </section>
+
+    <section class="scherm" id="finale">
+      <h2>Open nu de schatkist!</h2>
+      <p>Goed gedaan!</p>
+      <p>Voer de 3 gevonden cijfers in het cijferslot in.</p>
+      <button id="knop-vergeten">Nummers vergeten?</button>
+      <p class="nummer" id="code-tonen"></p>
+      <button id="knop-opnieuw">Opnieuw beginnen</button>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>

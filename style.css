@@ -1,0 +1,101 @@
+:root {
+  --blauw: #223d8d;
+  --lichtblauw: #adcbc9;
+  --crème: #fef9ed;
+  --wit: #ffffff;
+  --groen: #0a645e;
+  --roze: #f7c4be;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--crème);
+  color: var(--blauw);
+  font-family: "Nunito", sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+h1,
+h2 {
+  font-family: "Fredoka", sans-serif;
+  color: var(--groen);
+  margin-top: 0;
+}
+
+.scherm {
+  display: none;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 24px;
+  min-height: calc(100vh - 32px);
+}
+
+.scherm.actief {
+  display: block;
+}
+
+button {
+  font-family: "Fredoka", sans-serif;
+  font-size: 20px;
+  background: var(--groen);
+  color: var(--wit);
+  border: none;
+  border-radius: 16px;
+  padding: 14px 24px;
+  width: 100%;
+  margin-top: 16px;
+  cursor: pointer;
+}
+
+input {
+  font-family: "Nunito", sans-serif;
+  font-size: 24px;
+  text-align: center;
+  width: 100%;
+  padding: 12px;
+  border: 3px solid var(--lichtblauw);
+  border-radius: 16px;
+  background: var(--wit);
+  color: var(--blauw);
+}
+
+.verhaal {
+  font-family: "Crafty Girls", cursive;
+  font-size: 22px;
+}
+
+.nummer {
+  font-family: "Fredoka", sans-serif;
+  font-size: 96px;
+  text-align: center;
+  color: var(--groen);
+  margin: 8px 0;
+}
+
+#voortgang {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 16px;
+}
+
+.bolletje {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--lichtblauw);
+}
+
+.bolletje.klaar {
+  background: var(--groen);
+}
+
+.bolletje.nu {
+  background: var(--wit);
+  border: 4px solid var(--groen);
+}
