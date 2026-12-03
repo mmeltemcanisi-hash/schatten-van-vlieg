@@ -16,6 +16,7 @@ function updateVoortgang(id) {
 }
 
 function toonScherm(id) {
+  stopLuisteren();
   const huidig = document.querySelector(".scherm.actief");
   if (huidig) huidig.classList.remove("actief");
   document.getElementById(id).classList.add("actief");
@@ -70,6 +71,56 @@ document.getElementById("knop-controleer1").addEventListener("click", function (
 });
 document.getElementById("knop-controleer3").addEventListener("click", function () {
   controleerAntwoord(3);
+});
+
+let audio = null;
+let luistert = false;
+const luisterKnop = document.getElementById("knop-luister");
+
+function zetKnop(aan) {
+  luistert = aan;
+  luisterKnop.textContent = aan ? "■ Stop" : "▶ Luisteren";
+}
+
+function stopLuisteren() {
+  if (audio) {
+    audio.pause();
+    audio.currentTime = 0;
+  }
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+  zetKnop(false);
+}
+
+function spreek() {
+  if (!("speechSynthesis" in window)) {
+    zetKnop(false);
+    return;
+  }
+  const tekst = document.querySelector(".verhaal").textContent.trim();
+  const zin = new SpeechSynthesisUtterance(tekst);
+  const stemmen = window.speechSynthesis.getVoices();
+  const nl =
+    stemmen.find(function (s) { return s.lang === "nl-BE"; }) ||
+    stemmen.find(function (s) { return s.lang.startsWith("nl"); });
+  if (nl) zin.voice = nl;
+  zin.lang = "nl-BE";
+  zin.pitch = 0.6;
+  zin.rate = 0.85;
+  zin.onend = function () { zetKnop(false); };
+  window.speechSynthesis.speak(zin);
+}
+
+luisterKnop.addEventListener("click", function () {
+  if (luistert) {
+    stopLuisteren();
+    return;
+  }
+  zetKnop(true);
+  audio = new Audio("audio/verhaal.mp3");
+  audio.onended = function () { zetKnop(false); };
+  audio.play().catch(spreek);
 });
 
 const params = new URLSearchParams(window.location.search);

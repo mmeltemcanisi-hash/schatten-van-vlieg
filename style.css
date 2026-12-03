@@ -100,9 +100,9 @@ body::after {
   flex-direction: column;
   gap: 16px;
   max-width: 430px;
-  min-height: calc(100vh - 90px);
+  min-height: calc(100vh - 160px);
   margin: 0 auto;
-  padding: 10px 18px 90px;
+  padding: 10px 18px 24px;
 }
 
 .scherm.actief {
@@ -198,8 +198,6 @@ body::after {
   font-family: "Crafty Girls", cursive;
   font-size: 21px;
   line-height: 1.35;
-  max-height: 46vh;
-  overflow-y: auto;
 }
 
 .vraag {
@@ -348,12 +346,24 @@ input:focus {
 }
 
 #gum {
-  position: fixed;
-  bottom: 12px;
-  left: max(18px, calc((100vw - 430px) / 2 + 18px));
+  display: block;
   height: 46px;
+  margin: 0 0 24px max(18px, calc((100vw - 430px) / 2 + 18px));
 }
 
 .cta.licht {
   background: var(--wit);
+}
+
+.luister {
+  align-self: flex-start;
+  padding: 8px 16px;
+  background: var(--lichtblauw);
+  border: 3px solid var(--blauw);
+  border-radius: 999px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--blauw);
+  cursor: pointer;
 }
