@@ -13,127 +13,230 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div id="voortgang">
-      <span class="bolletje"></span>
-      <span class="bolletje"></span>
-      <span class="bolletje"></span>
-      <span class="bolletje"></span>
-      <span class="bolletje"></span>
-    </div>
+    <header id="kop">
+      <img src="images/vlieg.png" alt="" />
+      <div class="titeltje">Schatten<br />van Vlieg</div>
+      <div id="voortgang">
+        <span class="bolletje"></span>
+        <span class="bolletje"></span>
+        <span class="bolletje"></span>
+        <span class="bolletje"></span>
+        <span class="bolletje"></span>
+      </div>
+    </header>
 
     <section class="scherm actief" id="start">
-      <h1>Schatten van Vlieg</h1>
-      <p class="verhaal">
-        Beste nieuwe wetenschapper, Als je dit leest, ben je nieuwsgierig. Dat
-        is goed, want dat was ik ook! Lang geleden verstopte ik een schatkist in
-        de Plantentuin. Daarin ligt mijn ontdekkingsboek, maar het is nog zonder
-        kleur. Ik hoop dat jij het kunt afmaken. De kist gaat alleen open voor
-        een echt team. Neem je familie mee. Kijk goed, zoek slim en ruik
-        aandachtig. Na elke opdracht krijg je een stukje van de code. Veel
-        succes, en let op de vlieg: hij weet meer dan hij zegt. Jan Bladwijs
-        Eerste wetenschapper van de Plantentuin
-      </p>
-      <button id="knop-start">Start de zoektocht</button>
+      <div class="spreker">
+        <img class="portret" src="images/jan-bladwijs.png" alt="Jan Bladwijs" />
+        <h1 class="bubbel">Wil jij me helpen?</h1>
+      </div>
+      <div class="kaart">
+        <span class="label">Het verhaal</span>
+        <p class="verhaal">
+          Beste nieuwe wetenschapper, Als je dit leest, ben je nieuwsgierig. Dat
+          is goed, want dat was ik ook! Lang geleden verstopte ik een schatkist
+          in de Plantentuin. Daarin ligt mijn ontdekkingsboek, maar het is nog
+          zonder kleur. Ik hoop dat jij het kunt afmaken. De kist gaat alleen
+          open voor een echt team. Neem je familie mee. Kijk goed, zoek slim en
+          ruik aandachtig. Na elke opdracht krijg je een stukje van de code.
+          Veel succes, en let op de vlieg: hij weet meer dan hij zegt. Jan
+          Bladwijs Eerste wetenschapper van de Plantentuin
+        </p>
+      </div>
+      <button class="cta" id="knop-start">Start <span>→</span></button>
     </section>
 
     <section class="scherm" id="onderweg1">
-      <h2>Op weg naar stop 1</h2>
-      <p>Volg de kaart naar de X!</p>
-      <p>Locatie gevonden?</p>
-      <button id="knop-onderweg1">Ik ben er</button>
+      <div class="spreker">
+        <img class="portret" src="images/jan-bladwijs.png" alt="Jan Bladwijs" />
+        <h2 class="bubbel">Volg de kaart naar de X!</h2>
+      </div>
+      <div class="kaart">
+        <span class="label">Op weg naar stop 1</span>
+        <div class="kaartvak">X</div>
+        <p class="vraag">Locatie gevonden?</p>
+      </div>
+      <button class="cta" id="knop-onderweg1">Ik ben er! <span>→</span></button>
     </section>
 
     <section class="scherm" id="stop1">
-      <h2>Stop 1</h2>
-      <p>Welk nummer staat op het plaatje?</p>
-      <input type="number" id="antwoord1" />
-      <button id="knop-controleer1">Controleer</button>
+      <div class="spreker">
+        <img class="portret" src="images/jan-bladwijs.png" alt="Jan Bladwijs" />
+        <h2 class="bubbel">Kan jij het nummer vinden?</h2>
+      </div>
+      <div class="kaart">
+        <span class="label">Stop 1</span>
+        <p>Welk nummer staat op het plaatje?</p>
+        <input type="number" id="antwoord1" />
+      </div>
+      <button class="cta" id="knop-controleer1">Controleer <span>→</span></button>
     </section>
 
     <section class="scherm" id="gelukt1">
-      <h2>Gelukt! Goed zo!</h2>
-      <p>Het volgende nummer is:</p>
-      <p class="nummer" id="nummer1"></p>
-      <p>Onthoud het cijfer goed!</p>
-      <button id="knop-gelukt1">Verder</button>
+      <div class="spreker">
+        <img class="portret" src="images/jan-bladwijs.png" alt="Jan Bladwijs" />
+        <h2 class="bubbel">Gelukt! Goed zo!</h2>
+      </div>
+      <div class="kaart midden">
+        <span class="ster s1">★</span>
+        <span class="ster s2">★</span>
+        <p class="vraag">Het volgende nummer is:</p>
+        <div class="cijfer" id="nummer1"></div>
+        <p class="vraag klein-tekst">Onthoud het cijfer goed!</p>
+      </div>
+      <button class="cta" id="knop-gelukt1">Verder <span>→</span></button>
     </section>
 
     <section class="scherm" id="fout1">
-      <h2>Oeps, bijna!</h2>
-      <p>Probeer het nog eens!</p>
-      <button id="knop-fout1">Opnieuw</button>
+      <div class="spreker">
+        <img class="portret" src="images/jan-bladwijs.png" alt="Jan Bladwijs" />
+        <h2 class="bubbel">Oeps, bijna!</h2>
+      </div>
+      <div class="kaart midden">
+        <span class="label">Fout</span>
+        <div class="cijfer terug">↻</div>
+        <p class="vraag">Probeer het nog eens!</p>
+      </div>
+      <button class="cta" id="knop-fout1">Opnieuw <span>↻</span></button>
+      <button class="cta licht" id="knop-skip1">Skip <span>→</span></button>
     </section>
 
     <section class="scherm" id="onderweg2">
-      <h2>Op weg naar stop 2</h2>
-      <p>Volg de kaart naar de X!</p>
-      <p>Locatie gevonden?</p>
-      <button id="knop-onderweg2">Ik ben er</button>
+      <div class="spreker">
+        <img class="portret" src="images/jan-bladwijs.png" alt="Jan Bladwijs" />
+        <h2 class="bubbel">Volg de kaart naar de X!</h2>
+      </div>
+      <div class="kaart">
+        <span class="label">Op weg naar stop 2</span>
+        <div class="kaartvak">X</div>
+        <p class="vraag">Locatie gevonden?</p>
+      </div>
+      <button class="cta" id="knop-onderweg2">Ik ben er! <span>→</span></button>
     </section>
 
     <section class="scherm" id="stop2">
-      <h2>Stop 2</h2>
-      <p>
-        Ik ben groen en groei aan een plant. Wrijf je mijn blaadjes tussen je
-        hand, dan ruik je een frisse citroengeur. Wie ben ik, met mijn heerlijke
-        kleur?
-      </p>
-      <p>Wat ben ik? Hou je gsm tegen het plaatje of scan de QR-code.</p>
+      <div class="spreker">
+        <img class="portret" src="images/jan-bladwijs.png" alt="Jan Bladwijs" />
+        <h2 class="bubbel">Kan jij mijn raadsel oplossen?</h2>
+      </div>
+      <div class="kaart">
+        <span class="label">Raadsel</span>
+        <p>
+          Ik ben groen en groei aan een plant. Wrijf je mijn blaadjes tussen je
+          hand, dan ruik je een frisse citroengeur. Wie ben ik, met mijn
+          heerlijke kleur?
+        </p>
+        <div class="tip">
+          Wat ben ik? Hou je gsm tegen het plaatje of scan de QR-code.
+        </div>
+      </div>
+      <button class="cta licht" id="knop-skip2">Skip <span>→</span></button>
     </section>
 
     <section class="scherm" id="gelukt2">
-      <h2>Gelukt! Goed zo!</h2>
-      <p>Het volgende nummer is:</p>
-      <p class="nummer" id="nummer2"></p>
-      <p>Onthoud het cijfer goed!</p>
-      <button id="knop-gelukt2">Verder</button>
+      <div class="spreker">
+        <img class="portret" src="images/jan-bladwijs.png" alt="Jan Bladwijs" />
+        <h2 class="bubbel">Gelukt! Goed zo!</h2>
+      </div>
+      <div class="kaart midden">
+        <span class="ster s1">★</span>
+        <span class="ster s2">★</span>
+        <p class="vraag">Het volgende nummer is:</p>
+        <div class="cijfer" id="nummer2"></div>
+        <p class="vraag klein-tekst">Onthoud het cijfer goed!</p>
+      </div>
+      <button class="cta" id="knop-gelukt2">Verder <span>→</span></button>
     </section>
 
     <section class="scherm" id="fout2">
-      <h2>Oeps, bijna!</h2>
-      <p>Probeer het nog eens!</p>
-      <button id="knop-fout2">Opnieuw</button>
+      <div class="spreker">
+        <img class="portret" src="images/jan-bladwijs.png" alt="Jan Bladwijs" />
+        <h2 class="bubbel">Oeps, bijna!</h2>
+      </div>
+      <div class="kaart midden">
+        <span class="label">Fout</span>
+        <div class="cijfer terug">↻</div>
+        <p class="vraag">Probeer het nog eens!</p>
+      </div>
+      <button class="cta" id="knop-fout2">Opnieuw <span>↻</span></button>
+      <button class="cta licht" id="knop-skip2b">Skip <span>→</span></button>
     </section>
 
     <section class="scherm" id="onderweg3">
-      <h2>Op weg naar stop 3</h2>
-      <p>Volg de kaart naar de X!</p>
-      <p>Locatie gevonden?</p>
-      <button id="knop-onderweg3">Ik ben er</button>
+      <div class="spreker">
+        <img class="portret" src="images/jan-bladwijs.png" alt="Jan Bladwijs" />
+        <h2 class="bubbel">Volg de kaart naar de X!</h2>
+      </div>
+      <div class="kaart">
+        <span class="label">Op weg naar stop 3</span>
+        <div class="kaartvak">X</div>
+        <p class="vraag">Locatie gevonden?</p>
+      </div>
+      <button class="cta" id="knop-onderweg3">Ik ben er! <span>→</span></button>
     </section>
 
     <section class="scherm" id="stop3">
-      <h2>Stop 3</h2>
-      <p>
-        Raak samen de twee handjes aan en tel hoe vaak de kikker kwaakt. Vul het
-        aantal in.
-      </p>
-      <input type="number" id="antwoord3" />
-      <button id="knop-controleer3">Controleer</button>
+      <div class="spreker">
+        <img class="portret" src="images/jan-bladwijs.png" alt="Jan Bladwijs" />
+        <h2 class="bubbel">Hoor je de kikker?</h2>
+      </div>
+      <div class="kaart">
+        <span class="label">Stop 3</span>
+        <p>
+          Raak samen de twee handjes aan en tel hoe vaak de kikker kwaakt. Vul
+          het aantal in.
+        </p>
+        <input type="number" id="antwoord3" />
+      </div>
+      <button class="cta" id="knop-controleer3">Controleer <span>→</span></button>
     </section>
 
     <section class="scherm" id="gelukt3">
-      <h2>Gelukt! Goed zo!</h2>
-      <p>Het laatste nummer is:</p>
-      <p class="nummer" id="nummer3"></p>
-      <p>Onthoud het cijfer goed!</p>
-      <button id="knop-gelukt3">Verder</button>
+      <div class="spreker">
+        <img class="portret" src="images/jan-bladwijs.png" alt="Jan Bladwijs" />
+        <h2 class="bubbel">Gelukt! Goed zo!</h2>
+      </div>
+      <div class="kaart midden">
+        <span class="ster s1">★</span>
+        <span class="ster s2">★</span>
+        <p class="vraag">Het laatste nummer is:</p>
+        <div class="cijfer" id="nummer3"></div>
+        <p class="vraag klein-tekst">Onthoud het cijfer goed!</p>
+      </div>
+      <button class="cta" id="knop-gelukt3">Verder <span>→</span></button>
     </section>
 
     <section class="scherm" id="fout3">
-      <h2>Oeps, bijna!</h2>
-      <p>Probeer het nog eens!</p>
-      <button id="knop-fout3">Opnieuw</button>
+      <div class="spreker">
+        <img class="portret" src="images/jan-bladwijs.png" alt="Jan Bladwijs" />
+        <h2 class="bubbel">Oeps, bijna!</h2>
+      </div>
+      <div class="kaart midden">
+        <span class="label">Fout</span>
+        <div class="cijfer terug">↻</div>
+        <p class="vraag">Probeer het nog eens!</p>
+      </div>
+      <button class="cta" id="knop-fout3">Opnieuw <span>↻</span></button>
+      <button class="cta licht" id="knop-skip3">Skip <span>→</span></button>
     </section>
 
     <section class="scherm" id="finale">
-      <h2>Open nu de schatkist!</h2>
-      <p>Goed gedaan!</p>
-      <p>Voer de 3 gevonden cijfers in het cijferslot in.</p>
-      <button id="knop-vergeten">Nummers vergeten?</button>
-      <p class="nummer" id="code-tonen"></p>
-      <button id="knop-opnieuw">Opnieuw beginnen</button>
+      <div class="spreker">
+        <img class="portret" src="images/jan-bladwijs.png" alt="Jan Bladwijs" />
+        <h2 class="bubbel">Open nu de schatkist!</h2>
+      </div>
+      <div class="kaart midden">
+        <span class="ster s1">★</span>
+        <span class="ster s2">★</span>
+        <img class="kist" src="images/schatkist.png" alt="De schatkist" />
+        <p class="groot">Goed gedaan!</p>
+        <p class="code" id="code-tonen"></p>
+      </div>
+      <button class="cta" id="knop-vergeten">Nummers vergeten?</button>
+      <button class="tekstknop" id="knop-opnieuw">Opnieuw beginnen</button>
     </section>
+
+    <img id="gum" src="images/gum-logo.png" alt="Gents Universiteitsmuseum" />
 
     <script src="script.js"></script>
   </body>

@@ -1,43 +1,28 @@
 const STAP = {
   start: 0,
-  onderweg1: 1,
-  stop1: 1,
-  fout1: 1,
-  gelukt1: 2,
-  onderweg2: 2,
-  stop2: 2,
-  fout2: 2,
-  gelukt2: 3,
-  onderweg3: 3,
-  stop3: 3,
-  fout3: 3,
-  gelukt3: 4,
-  finale: 4,
+  onderweg1: 1, stop1: 1, fout1: 1,
+  gelukt1: 2, onderweg2: 2, stop2: 2, fout2: 2,
+  gelukt2: 3, onderweg3: 3, stop3: 3, fout3: 3,
+  gelukt3: 4, finale: 4,
 };
 
 function updateVoortgang(id) {
   const stap = STAP[id];
-  const bolletjes = document.querySelectorAll(".bolletje");
-
-  bolletjes.forEach(function (bolletje, index) {
-    bolletje.classList.remove("klaar", "nu");
-    if (index < stap) {
-      bolletje.classList.add("klaar");
-    } else if (index === stap) {
-      bolletje.classList.add("nu");
-    }
+  document.querySelectorAll(".bolletje").forEach(function (b, i) {
+    b.classList.remove("klaar", "nu");
+    if (i < stap) b.classList.add("klaar");
+    else if (i === stap) b.classList.add("nu");
   });
 }
 
 function toonScherm(id) {
   const huidig = document.querySelector(".scherm.actief");
-  if (huidig) {
-    huidig.classList.remove("actief");
-  }
+  if (huidig) huidig.classList.remove("actief");
   document.getElementById(id).classList.add("actief");
   window.scrollTo(0, 0);
   localStorage.setItem("schermId", id);
   updateVoortgang(id);
+  document.body.dataset.scherm = id;
 }
 
 function koppel(knopId, schermId) {
@@ -50,17 +35,19 @@ koppel("knop-start", "onderweg1");
 koppel("knop-onderweg1", "stop1");
 koppel("knop-gelukt1", "onderweg2");
 koppel("knop-fout1", "stop1");
-
 koppel("knop-onderweg2", "stop2");
 koppel("knop-gelukt2", "onderweg3");
 koppel("knop-fout2", "stop2");
-
 koppel("knop-onderweg3", "stop3");
 koppel("knop-gelukt3", "finale");
 koppel("knop-fout3", "stop3");
 
-const ANTWOORDEN = { 1: 3, 2: 5, 3: 4 };
+koppel("knop-skip1", "gelukt1");
+koppel("knop-skip2", "gelukt2");
+koppel("knop-skip2b", "gelukt2");
+koppel("knop-skip3", "gelukt3");
 
+const ANTWOORDEN = { 1: 3, 3: 4 };
 const CODE = [3, 5, 4];
 
 document.getElementById("nummer1").textContent = CODE[0];
@@ -73,38 +60,23 @@ document.getElementById("knop-vergeten").addEventListener("click", function () {
 
 function controleerAntwoord(nummer) {
   const invoer = document.getElementById("antwoord" + nummer);
-  const gegeven = Number(invoer.value);
-
-  if (gegeven === ANTWOORDEN[nummer]) {
-    toonScherm("gelukt" + nummer);
-  } else {
-    toonScherm("fout" + nummer);
-  }
-
+  const juist = Number(invoer.value) === ANTWOORDEN[nummer];
   invoer.value = "";
+  toonScherm(juist ? "gelukt" + nummer : "fout" + nummer);
 }
 
-document
-  .getElementById("knop-controleer1")
-  .addEventListener("click", function () {
-    controleerAntwoord(1);
-  });
-
-document
-  .getElementById("knop-controleer3")
-  .addEventListener("click", function () {
-    controleerAntwoord(3);
-  });
+document.getElementById("knop-controleer1").addEventListener("click", function () {
+  controleerAntwoord(1);
+});
+document.getElementById("knop-controleer3").addEventListener("click", function () {
+  controleerAntwoord(3);
+});
 
 const params = new URLSearchParams(window.location.search);
 const plant = params.get("plant");
 
 if (plant) {
-  if (plant === "citroenmelisse") {
-    toonScherm("gelukt2");
-  } else {
-    toonScherm("fout2");
-  }
+  toonScherm(plant === "citroenmelisse" ? "gelukt2" : "fout2");
   window.history.replaceState({}, "", window.location.pathname);
 } else {
   const opgeslagen = localStorage.getItem("schermId");
@@ -118,4 +90,6 @@ document.getElementById("knop-opnieuw").addEventListener("click", function () {
   toonScherm("start");
 });
 
-updateVoortgang(document.querySelector(".scherm.actief").id);
+const startId = document.querySelector(".scherm.actief").id;
+updateVoortgang(startId);
+document.body.dataset.scherm = startId;

@@ -5,6 +5,7 @@
   --wit: #ffffff;
   --groen: #0a645e;
   --roze: #f7c4be;
+  --roze-donker: #e08b85;
 }
 
 * {
@@ -16,86 +17,343 @@ body {
   background: var(--crème);
   color: var(--blauw);
   font-family: "Nunito", sans-serif;
-  font-size: 18px;
-  line-height: 1.5;
+  font-size: 17px;
+  line-height: 1.45;
+  overflow-x: hidden;
 }
 
-h1,
-h2 {
-  font-family: "Fredoka", sans-serif;
-  color: var(--groen);
-  margin-top: 0;
+body::before {
+  content: "";
+  position: fixed;
+  top: -130px;
+  right: -150px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: var(--lichtblauw);
+  z-index: -1;
 }
 
-.scherm {
-  display: none;
+body::after {
+  content: "";
+  position: fixed;
+  bottom: -150px;
+  left: -130px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: var(--roze);
+  z-index: -1;
+}
+
+#kop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   max-width: 430px;
   margin: 0 auto;
-  padding: 24px;
-  min-height: calc(100vh - 32px);
+  padding: 18px 18px 6px;
 }
 
-.scherm.actief {
-  display: block;
+#kop img {
+  height: 46px;
 }
 
-button {
+.titeltje {
   font-family: "Fredoka", sans-serif;
-  font-size: 20px;
-  background: var(--groen);
-  color: var(--wit);
-  border: none;
-  border-radius: 16px;
-  padding: 14px 24px;
-  width: 100%;
-  margin-top: 16px;
-  cursor: pointer;
-}
-
-input {
-  font-family: "Nunito", sans-serif;
-  font-size: 24px;
-  text-align: center;
-  width: 100%;
-  padding: 12px;
-  border: 3px solid var(--lichtblauw);
-  border-radius: 16px;
-  background: var(--wit);
+  font-weight: 600;
   color: var(--blauw);
-}
-
-.verhaal {
-  font-family: "Crafty Girls", cursive;
-  font-size: 22px;
-}
-
-.nummer {
-  font-family: "Fredoka", sans-serif;
-  font-size: 96px;
-  text-align: center;
-  color: var(--groen);
-  margin: 8px 0;
+  font-size: 16px;
+  line-height: 1.05;
 }
 
 #voortgang {
+  margin-left: auto;
   display: flex;
-  justify-content: center;
-  gap: 10px;
-  padding-top: 16px;
+  align-items: center;
+  gap: 6px;
 }
 
 .bolletje {
-  width: 16px;
-  height: 16px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
-  background: var(--lichtblauw);
+  background: var(--wit);
+  border: 2px solid var(--lichtblauw);
 }
 
 .bolletje.klaar {
   background: var(--groen);
+  border-color: var(--groen);
 }
 
 .bolletje.nu {
+  width: 30px;
+  height: 15px;
+  border-radius: 10px;
+  background: var(--roze);
+  border: 3px solid var(--blauw);
+}
+
+.scherm {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 430px;
+  min-height: calc(100vh - 90px);
+  margin: 0 auto;
+  padding: 10px 18px 90px;
+}
+
+.scherm.actief {
+  display: flex;
+}
+
+.spreker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.portret {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 4px solid var(--blauw);
+  box-shadow: 0 4px 0 var(--blauw);
   background: var(--wit);
-  border: 4px solid var(--groen);
+  object-fit: cover;
+}
+
+.bubbel {
+  position: relative;
+  flex: 1;
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--wit);
+  border: 4px solid var(--blauw);
+  border-radius: 24px;
+  box-shadow: 0 5px 0 var(--blauw);
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--blauw);
+}
+
+.bubbel::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  background: var(--wit);
+  border-left: 4px solid var(--blauw);
+  border-bottom: 4px solid var(--blauw);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.kaart {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  background: var(--wit);
+  border: 4px solid var(--blauw);
+  border-radius: 26px;
+  box-shadow: 0 6px 0 var(--blauw);
+}
+
+.kaart p {
+  margin: 0;
+}
+
+.kaart.midden {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.label {
+  align-self: flex-start;
+  padding: 3px 12px;
+  background: var(--roze);
+  border: 2px solid var(--roze-donker);
+  border-radius: 999px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--blauw);
+}
+
+.kaart.midden .label {
+  align-self: center;
+}
+
+.verhaal {
+  font-family: "Crafty Girls", cursive;
+  font-size: 21px;
+  line-height: 1.35;
+  max-height: 46vh;
+  overflow-y: auto;
+}
+
+.vraag {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--blauw);
+}
+
+.klein-tekst {
+  font-size: 17px;
+}
+
+.groot {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 28px;
+  color: var(--blauw);
+}
+
+.kaartvak {
+  flex: 1;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lichtblauw);
+  border: 4px solid var(--blauw);
+  border-radius: 18px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 80px;
+  color: var(--blauw);
+}
+
+.tip {
+  padding: 10px 14px;
+  background: var(--lichtblauw);
+  border: 3px solid var(--blauw);
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.cijfer {
+  width: 170px;
+  height: 170px;
+  margin: 6px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--roze);
+  border: 5px solid var(--blauw);
+  border-radius: 50%;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 100px;
+  line-height: 1;
+  color: var(--blauw);
+}
+
+.cijfer.terug {
+  background: var(--lichtblauw);
+  font-size: 90px;
+}
+
+.ster {
+  position: absolute;
+  font-size: 30px;
+  color: var(--roze);
+  -webkit-text-stroke: 2px var(--blauw);
+}
+
+.ster.s1 {
+  top: 10px;
+  left: 16px;
+}
+
+.ster.s2 {
+  bottom: 12px;
+  right: 18px;
+}
+
+.kist {
+  width: 62%;
+  margin: 8px auto 4px;
+}
+
+.code {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 40px;
+  color: var(--blauw);
+  min-height: 1.2em;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  background: var(--wit);
+  border: 4px solid var(--lichtblauw);
+  border-radius: 18px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 30px;
+  text-align: center;
+  color: var(--blauw);
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--blauw);
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px;
+  background: var(--roze);
+  border: 4px solid var(--blauw);
+  border-radius: 30px;
+  box-shadow: 0 6px 0 var(--blauw);
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--blauw);
+  cursor: pointer;
+}
+
+.cta:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--blauw);
+}
+
+.tekstknop {
+  align-self: center;
+  background: none;
+  border: none;
+  font-family: "Fredoka", sans-serif;
+  font-size: 16px;
+  color: var(--blauw);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#gum {
+  position: fixed;
+  bottom: 12px;
+  left: max(18px, calc((100vw - 430px) / 2 + 18px));
+  height: 46px;
+}
+
+.cta.licht {
+  background: var(--wit);
 }
